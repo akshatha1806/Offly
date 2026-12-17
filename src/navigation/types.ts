@@ -1,12 +1,9 @@
-import type { NavigatorScreenParams } from '@react-navigation/native';
-import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-export type TabParamList = {
-  Home: undefined;
-};
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
 export type RootStackParamList = {
-  Main: NavigatorScreenParams<TabParamList>;
+  Today: undefined;
+  LogVisit: undefined;
 };
 
-export type RootStackNavigationProp = NativeStackNavigationProp<RootStackParamList>;
+export type RootStackNavigationProp =
+  NativeStackNavigationProp<RootStackParamList>;

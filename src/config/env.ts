@@ -1,7 +1,9 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 const envSchema = z.object({
-  EXPO_PUBLIC_APP_VARIANT: z.enum(['develop', 'qa', 'preprod', 'prod']).default('develop'),
+  EXPO_PUBLIC_APP_VARIANT: z
+    .enum(["develop", "qa", "preprod", "prod"])
+    .default("develop"),
   EXPO_PUBLIC_API_URL: z.url().optional(),
 });
 
@@ -14,7 +16,9 @@ const parsed = envSchema.safeParse({
 });
 
 if (!parsed.success) {
-  throw new Error(`Invalid environment variables:\n${z.prettifyError(parsed.error)}`);
+  throw new Error(
+    `Invalid environment variables:\n${z.prettifyError(parsed.error)}`,
+  );
 }
 
 export const env: Env = parsed.data;

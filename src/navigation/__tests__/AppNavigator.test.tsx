@@ -1,12 +1,12 @@
-import React from 'react';
-import { screen } from '@testing-library/react-native';
-import { renderWithProviders } from '@/test-utils/renderWithProviders';
-import AppNavigator from '../AppNavigator';
+import React from "react";
+import { screen } from "@testing-library/react-native";
+import { renderWithProviders } from "@/test-utils/renderWithProviders";
+import AppNavigator from "../AppNavigator";
 
-describe('AppNavigator', () => {
-  it('opens on the Home tab', async () => {
+describe("AppNavigator", () => {
+  it("opens on today’s visits", async () => {
     await renderWithProviders(<AppNavigator />);
 
-    expect(screen.getByText('Environment Variables:')).toBeOnTheScreen();
+    expect(screen.getByText("Today’s visits")).toBeOnTheScreen();
   });
 });

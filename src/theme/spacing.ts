@@ -1,4 +1,4 @@
-import { moderateScale } from '@/utils/scaling';
+import { moderateScale } from "@/utils/scaling";
 
 export const spacing = {
   xxs: moderateScale(2),

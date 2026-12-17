@@ -1,11 +1,18 @@
-import React from 'react';
-import { ActivityIndicator, Pressable, PressableProps, StyleProp, StyleSheet, ViewStyle } from 'react-native';
-import { ColorName, radius, spacing, ThemeColors, useTheme } from '@/theme';
-import { AppText } from '../typography';
+import React from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  PressableProps,
+  StyleProp,
+  StyleSheet,
+  ViewStyle,
+} from "react-native";
+import { ColorName, radius, spacing, ThemeColors, useTheme } from "@/theme";
+import { AppText } from "../typography";
 
-type ButtonVariant = 'primary' | 'secondary';
+type ButtonVariant = "primary" | "secondary";
 
-interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
+interface ButtonProps extends Omit<PressableProps, "style" | "children"> {
   title: string;
   variant?: ButtonVariant;
   loading?: boolean;
@@ -13,13 +20,13 @@ interface ButtonProps extends Omit<PressableProps, 'style' | 'children'> {
 }
 
 const labelColors: Record<ButtonVariant, ColorName> = {
-  primary: 'onPrimary',
-  secondary: 'primary',
+  primary: "onPrimary",
+  secondary: "primary",
 };
 
 export default function Button({
   title,
-  variant = 'primary',
+  variant = "primary",
   loading = false,
   disabled,
   style,
@@ -59,8 +66,8 @@ export default function Button({
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     base: {
-      alignItems: 'center',
-      justifyContent: 'center',
+      alignItems: "center",
+      justifyContent: "center",
       paddingVertical: spacing.md,
       paddingHorizontal: spacing.xl,
       borderRadius: radius.md,

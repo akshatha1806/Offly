@@ -1,16 +1,20 @@
-import React from 'react';
-import { StyleSheet, TextInput, TextInputProps, View } from 'react-native';
-import { radius, spacing, ThemeColors, typography, useTheme } from '@/theme';
-import { AppText } from '../typography';
+import React from "react";
+import { StyleSheet, TextInput, TextInputProps, View } from "react-native";
+import { radius, spacing, ThemeColors, typography, useTheme } from "@/theme";
+import { AppText } from "../typography";
 
-interface InputProps extends Omit<TextInputProps, 'style'> {
+interface InputProps extends Omit<TextInputProps, "style"> {
   value: string;
   onChangeText: (text: string) => void;
   error?: string;
   errorTestID?: string;
 }
 
-export default function Input({ error, errorTestID, ...inputProps }: InputProps) {
+export default function Input({
+  error,
+  errorTestID,
+  ...inputProps
+}: InputProps) {
   const { colors } = useTheme();
   const styles = createStyles(colors);
 
@@ -22,7 +26,12 @@ export default function Input({ error, errorTestID, ...inputProps }: InputProps)
         {...inputProps}
       />
       {error ? (
-        <AppText testID={errorTestID} variant="caption" color="error" style={styles.errorText}>
+        <AppText
+          testID={errorTestID}
+          variant="caption"
+          color="error"
+          style={styles.errorText}
+        >
           {error}
         </AppText>
       ) : null}

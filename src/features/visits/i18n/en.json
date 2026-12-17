@@ -1,0 +1,22 @@
+{
+  "title": "Today’s visits",
+  "add": "Log a visit",
+  "shop": "Shop name",
+  "outcome": "Outcome",
+  "example": "e.g. Order placed or shop closed",
+  "note": "Note (optional)",
+  "save": "Save visit",
+  "cancel": "Cancel",
+  "required": "This field is required",
+  "empty": "No visits yet today",
+  "hint": "You can log visits even when you’re offline.",
+  "offline": "Offline · Visits stay on this phone",
+  "pending": "Pending",
+  "synced": "Synced",
+  "waiting": "Waiting to sync · {{count}}",
+  "syncing": "Syncing…",
+  "retry": "Retry",
+  "saveError": "Couldn’t save on this phone. Check storage and try again.",
+  "loadError": "Couldn’t read saved visits.",
+  "failed": "Sync failed. We’ll retry automatically."
+}

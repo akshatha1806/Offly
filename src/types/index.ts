@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const ApiResponseSchema = <T extends z.ZodType>(data: T) =>
   z.object({
@@ -12,4 +12,3 @@ export interface ApiResponse<T> {
   message?: string;
   success: boolean;
 }
-

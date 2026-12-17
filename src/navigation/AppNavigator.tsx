@@ -1,9 +1,9 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import TabNavigator from './TabNavigator';
-import { useNavigationTheme } from '@/theme';
-import type { RootStackParamList } from './types';
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { TodayScreen, LogVisitScreen } from "@/features/visits";
+import { useNavigationTheme } from "@/theme";
+import type { RootStackParamList } from "./types";
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -15,9 +15,9 @@ export default function AppNavigator() {
   return (
     <NavigationContainer theme={navigationTheme}>
       <Stack.Navigator screenOptions={screenOptions}>
-        <Stack.Screen name="Main" component={TabNavigator} />
+        <Stack.Screen name="Today" component={TodayScreen} />
+        <Stack.Screen name="LogVisit" component={LogVisitScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
 }
-

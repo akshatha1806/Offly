@@ -1,5 +1,5 @@
-import { DarkTheme, DefaultTheme, Theme } from '@react-navigation/native';
-import { useTheme } from './useTheme';
+import { DarkTheme, DefaultTheme, Theme } from "@react-navigation/native";
+import { useTheme } from "./useTheme";
 
 export const useNavigationTheme = (): Theme => {
   const { colors, isDark } = useTheme();

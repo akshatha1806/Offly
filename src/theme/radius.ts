@@ -1,4 +1,4 @@
-import { moderateScale } from '@/utils/scaling';
+import { moderateScale } from "@/utils/scaling";
 
 export const radius = {
   sm: moderateScale(4),

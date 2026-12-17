@@ -1,12 +1,12 @@
-import { PixelRatio } from 'react-native';
-import { fontScale, moderateScale, scale, verticalScale } from '../scaling';
+import { PixelRatio } from "react-native";
+import { fontScale, moderateScale, scale, verticalScale } from "../scaling";
 
-describe('scaling', () => {
-  it('never scales wider than the largest supported phone', () => {
+describe("scaling", () => {
+  it("never scales wider than the largest supported phone", () => {
     expect(scale(375)).toBeLessThanOrEqual(440);
   });
 
-  it('puts moderate scaling between the design size and full scaling', () => {
+  it("puts moderate scaling between the design size and full scaling", () => {
     const full = scale(100);
     const moderate = moderateScale(100);
 
@@ -15,7 +15,7 @@ describe('scaling', () => {
     expect(moderateScale(100, 0)).toBe(100);
   });
 
-  it('returns whole device pixels', () => {
+  it("returns whole device pixels", () => {
     for (const value of [scale(17), verticalScale(17), fontScale(17)]) {
       expect(PixelRatio.roundToNearestPixel(value)).toBe(value);
     }

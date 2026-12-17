@@ -1,5 +1,5 @@
-import { z } from 'zod';
-import { translateKey } from '@/i18n';
+import { z } from "zod";
+import { translateKey } from "@/i18n";
 
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
@@ -9,7 +9,7 @@ export type ValidationResult<T> =
 
 export const validateForm = <S extends z.ZodType<Record<string, unknown>>>(
   schema: S,
-  values: unknown
+  values: unknown,
 ): ValidationResult<z.infer<S>> => {
   const result = schema.safeParse(values);
   if (result.success) {

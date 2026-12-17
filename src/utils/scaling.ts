@@ -1,4 +1,4 @@
-import { Dimensions, PixelRatio } from 'react-native';
+import { Dimensions, PixelRatio } from "react-native";
 
 // Must match the Figma frame size, in points.
 const GUIDELINE_BASE_WIDTH = 375;
@@ -10,11 +10,15 @@ const MAX_WIDTH = 440;
 const MIN_HEIGHT = 568;
 const MAX_HEIGHT = 956;
 
-const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max);
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(Math.max(value, min), max);
 
-const { width, height } = Dimensions.get('window');
-const widthRatio = clamp(Math.min(width, height), MIN_WIDTH, MAX_WIDTH) / GUIDELINE_BASE_WIDTH;
-const heightRatio = clamp(Math.max(width, height), MIN_HEIGHT, MAX_HEIGHT) / GUIDELINE_BASE_HEIGHT;
+const { width, height } = Dimensions.get("window");
+const widthRatio =
+  clamp(Math.min(width, height), MIN_WIDTH, MAX_WIDTH) / GUIDELINE_BASE_WIDTH;
+const heightRatio =
+  clamp(Math.max(width, height), MIN_HEIGHT, MAX_HEIGHT) /
+  GUIDELINE_BASE_HEIGHT;
 
 const toPixel = (size: number) => PixelRatio.roundToNearestPixel(size);
 
