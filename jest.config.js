@@ -2,6 +2,7 @@ module.exports = {
   preset: 'jest-expo',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   moduleNameMapper: {
+    "^expo-sqlite$": "<rootDir>/src/test-utils/sqlite.ts",
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   transformIgnorePatterns: [

@@ -1,8 +1,6 @@
 import storage from "@react-native-async-storage/async-storage";
 import { Visit, VisitInput, visitSchema } from "../types/visit.types";
-const prefix = "visits.v1.";
-const write = (visit: Visit) =>
-  storage.setItem(prefix + visit.id, JSON.stringify(visit));
+import { insertVisit, visitDatabase } from "./visitDatabase";
 
 export async function saveVisit(input: VisitInput) {
   const createdAt = Date.now();
@@ -13,25 +11,25 @@ export async function saveVisit(input: VisitInput) {
     // Persist pending status so unsent visits survive an app restart.
     synced: false,
   });
-  await write(visit);
+  await insertVisit(await visitDatabase(), visit);
   return visit;
 }
 
-export async function readVisits() {
-  const keys = (await storage.getAllKeys()).filter((key) =>
-    key.startsWith(prefix),
+export async function readVisits(start: number, end: number) {
+  const db = await visitDatabase();
+  const rows = await db.getAllAsync<{ synced: number }>(
+    `SELECT * FROM visits
+     WHERE (createdAt >= ? AND createdAt < ?) OR synced = 0
+     ORDER BY createdAt DESC`,
+    start,
+    end,
   );
-  const entries = await storage.multiGet(keys);
-  return entries
-    .map(([key, value]) => {
-      const visit = visitSchema.parse(JSON.parse(value ?? "null"));
-      if (key !== prefix + visit.id) throw new Error("Visit ID mismatch");
-      return visit;
-    })
-    .sort((a, b) => b.createdAt - a.createdAt);
+  return rows.map((row) =>
+    visitSchema.parse({ ...row, synced: row.synced === 1 }),
+  );
 }
 
-// Sync currently simulates a backend in AsyncStorage. The stub prefix keeps copies out of readVisits.
+// Until a backend is available, sync writes a separate local copy.
 const localStub = (visit: Visit) =>
   storage.setItem(
     "stub." + visit.id,
@@ -51,7 +49,11 @@ export async function syncVisits(visits: Visit[], send = localStub) {
       .map(async (visit) => {
         // Record success per visit so a failure elsewhere in the batch leaves only unfinished visits pending.
         await send(visit);
-        await write({ ...visit, synced: true });
+        const db = await visitDatabase();
+        await db.runAsync(
+          "UPDATE visits SET synced = 1 WHERE id = ?",
+          visit.id,
+        );
       }),
   );
   if (results.some((result) => result.status === "rejected"))
