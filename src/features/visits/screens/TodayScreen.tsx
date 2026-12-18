@@ -20,11 +20,9 @@ import { useVisitSync } from "../queries/useVisitSync";
 export default function TodayScreen() {
   const { t, i18n } = useTranslation("visits");
   const navigation = useNavigation<RootStackNavigationProp>();
-  const { data = [], isPending, isError, refetch } = useVisits();
-  // Sync needs all dates because older visits may still be waiting to send.
-  const sync = useVisitSync(data);
   const [today, setToday] = useState(() => new Date());
-  // Refresh the date filter across midnight and on resume without rereading storage.
+  const { data = [], isPending, isError, refetch } = useVisits(today);
+  const sync = useVisitSync(data);
   useEffect(() => {
     const update = () => setToday(new Date());
     const subscription = AppState.addEventListener("change", update);
@@ -34,7 +32,6 @@ export default function TodayScreen() {
       clearInterval(timer);
     };
   }, []);
-  // Filter only the FlatList rows so the shared cache keeps the full visit history.
   const visits = data.filter(
     (v) => new Date(v.createdAt).toDateString() === today.toDateString(),
   );

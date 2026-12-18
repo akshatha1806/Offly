@@ -16,7 +16,7 @@ export function useVisitSync(visits: Visit[]) {
     onSuccess: async (_, batch) => {
       await client.cancelQueries({ queryKey: visitKeys.all });
       const confirmed = new Set(batch.map((visit) => visit.id));
-      client.setQueryData<Visit[]>(visitKeys.all, (current) =>
+      client.setQueriesData<Visit[]>({ queryKey: visitKeys.all }, (current) =>
         current?.map((visit) =>
           confirmed.has(visit.id) ? { ...visit, synced: true } : visit,
         ),

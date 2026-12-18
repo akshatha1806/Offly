@@ -73,6 +73,7 @@ export default {
     },
   },
   plugins: [
+    "expo-sqlite",
     [
       "expo-build-properties",
       {

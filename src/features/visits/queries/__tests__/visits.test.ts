@@ -1,3 +1,4 @@
+import { visitDatabase } from "../../services/visitDatabase";
 import storage from "@react-native-async-storage/async-storage";
 import { saveVisit } from "../../services/visitService";
 import { renderHook, waitFor, act } from "@testing-library/react-native";
@@ -30,6 +31,7 @@ it("syncs a local save on reconnect", async () => {
 it("automatically retries a failed stub write after 15 seconds", async () => {
   jest.useFakeTimers();
   await storage.clear();
+  await (await visitDatabase()).execAsync("DELETE FROM visits");
   await saveVisit({ shop: "Corner", outcome: "Closed", note: "" });
   jest.mocked(useNetworkState).mockReturnValue({ isConnected: true });
   jest.mocked(storage.setItem).mockRejectedValueOnce(new Error("Unavailable"));
