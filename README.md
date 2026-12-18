@@ -30,3 +30,5 @@ For a visit with ID `123`, [visitService.ts](src/features/visits/services/visitS
 While `TodayScreen` is mounted, sync runs when connectivity is available. Failed visits stay pending and retry after 15 seconds. You can also tap **Retry**. There is no background sync service.
 
 **Clearing app data removes both copies.** Uninstalling the app also removes its local storage. Offly has no remote backup.
+
+**haven't used Expo-sqlite** as there were only limited amount of data.
